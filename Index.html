@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -20,652 +21,656 @@
       --border: rgba(30,61,42,0.45);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.4rem 4rem;
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      transition: padding 0.3s;
-    }
-
-    .nav-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      transition: color 0.25s;
-    }
-
-    .nav-links a:hover { color: var(--gold); }
-
-    .nav-cta {
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold) !important;
-      border: 1px solid var(--border);
-      padding: 0.55rem 1.3rem;
-      transition: background 0.25s, color 0.25s !important;
-    }
-
-    .nav-cta:hover {
-      background: var(--gold-dim);
-      color: var(--gold-light) !important;
-    }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 10rem 4rem 6rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 60% 60% at 80% 50%, rgba(30,61,42,0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 80% at 10% 80%, rgba(30,61,42,0.10) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .hero-line {
-      width: 48px;
-      height: 1px;
-      background: var(--gold);
-      margin-bottom: 2rem;
-      opacity: 0;
-      animation: fadeSlideRight 0.8s 0.2s forwards;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.65rem;
-      font-weight: 500;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeSlideUp 0.8s 0.4s forwards;
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(3.5rem, 8vw, 7.5rem);
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      max-width: 760px;
-      opacity: 0;
-      animation: fadeSlideUp 0.9s 0.55s forwards;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--gold);
-    }
-
-    .hero-sub {
-      margin-top: 2rem;
-      max-width: 480px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      opacity: 0;
-      animation: fadeSlideUp 0.9s 0.75s forwards;
-    }
-
-    .hero-actions {
-      margin-top: 3rem;
-      display: flex;
-      gap: 1.2rem;
-      align-items: center;
-      opacity: 0;
-      animation: fadeSlideUp 0.9s 0.95s forwards;
-    }
-
-    .btn-primary {
-      display: inline-block;
-      padding: 1rem 2.4rem;
-      background: var(--gold);
-      color: #0a0a0a;
-      text-decoration: none;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      transition: background 0.25s, transform 0.2s;
-    }
-
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-    .btn-ghost {
-      display: inline-block;
-      padding: 1rem 2rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--border);
-      transition: color 0.25s, border-color 0.25s;
-    }
-
-    .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
-
-    .hero-scroll {
-      position: absolute;
-      bottom: 3rem;
-      left: 4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      opacity: 0;
-      animation: fadeIn 1s 1.5s forwards;
-    }
-
-    .hero-scroll-line {
-      width: 40px;
-      height: 1px;
-      background: var(--text-muted);
-    }
-
-    /* ── SECTIONS ── */
-    section {
-      padding: 7rem 4rem;
-    }
-
-    .section-label {
-      font-size: 0.6rem;
-      font-weight: 500;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .section-label::before {
-      content: '';
-      width: 32px;
-      height: 1px;
-      background: var(--gold);
-      display: inline-block;
-    }
-
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      font-weight: 300;
-      line-height: 1.1;
-      color: var(--text);
-      margin-bottom: 1.5rem;
-    }
-
-    h2 em { font-style: italic; color: var(--gold); }
-
-    /* ── ABOUT ── */
-    #about {
-      background: var(--bg-2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .about-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-
-    .about-text p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-      letter-spacing: 0.02em;
-    }
-
-    .about-text p:first-of-type {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      font-weight: 300;
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-    }
-
-    .stat-box {
-      background: var(--bg-3);
-      border: 1px solid var(--border);
-      padding: 2.5rem 2rem;
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 3.5rem;
-      font-weight: 300;
-      color: var(--gold);
-      line-height: 1;
-      display: block;
-    }
-
-    .stat-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-top: 0.5rem;
-      display: block;
-    }
-
-    /* ── SERVICES ── */
-    #services { background: var(--bg); }
-
-    .services-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .services-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 4rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--border);
-    }
-
-    .service-card {
-      background: var(--bg);
-      padding: 2.8rem 2.2rem;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s;
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.35s ease;
-    }
-
-    .service-card:hover { background: var(--bg-3); }
-    .service-card:hover::before { transform: scaleX(1); }
-
-    .service-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 4rem;
-      font-weight: 300;
-      color: var(--border);
-      line-height: 1;
-      margin-bottom: 1.5rem;
-      transition: color 0.3s;
-    }
-
-    .service-card:hover .service-num { color: var(--gold-dim); }
-
-    .service-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 1rem;
-    }
-
-    .service-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    /* ── WHO WE WORK WITH ── */
-    #clients {
-      background: var(--bg-2);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .clients-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .clients-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--border);
-      margin-top: 3.5rem;
-    }
-
-    .client-type {
-      background: var(--bg-2);
-      padding: 3rem 2rem;
-      text-align: center;
-      transition: background 0.3s;
-      cursor: default;
-    }
-
-    .client-type:hover { background: var(--bg-3); }
-
-    .client-icon {
-      font-size: 2rem;
-      margin-bottom: 1.2rem;
-      display: block;
-    }
-
-    .client-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.25rem;
-      color: var(--text);
-      margin-bottom: 0.6rem;
-    }
-
-    .client-desc {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-
-    /* ── MISSION ── */
-    #mission {
-      background: var(--bg);
-      text-align: center;
-      padding: 9rem 4rem;
-    }
-
-    .mission-inner {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .mission-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 4vw, 3rem);
-      font-weight: 300;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.4;
-      margin: 2rem 0;
-    }
-
-    .mission-quote span { color: var(--gold); }
-
-    .divider {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
-      margin: 0 auto 2rem;
-    }
-
-    /* ── CONTACT ── */
-    #contact {
-      background: var(--bg-2);
-      border-top: 1px solid var(--border);
-    }
-
-    .contact-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 6rem;
-      align-items: start;
-    }
-
-    .contact-info h2 { margin-bottom: 1rem; }
-
-    .contact-info p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 2.5rem;
-    }
-
-    .contact-detail {
-      margin-bottom: 1.5rem;
-    }
-
-    .contact-detail-label {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.25rem;
-    }
-
-    .contact-detail-value {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.2rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .form-group label {
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      background: var(--bg-3);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.85rem 1rem;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 300;
-      outline: none;
-      transition: border-color 0.25s;
-      resize: none;
-      appearance: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .form-group select option { background: var(--bg-3); }
-
-    .form-submit {
-      margin-top: 0.5rem;
-      padding: 1rem 2.4rem;
-      background: var(--gold);
-      color: #0a0a0a;
-      border: none;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.25s, transform 0.2s;
-      align-self: flex-start;
-    }
-
-    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      padding: 2.5rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    .footer-copy {
-      font-size: 0.65rem;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .footer-links a {
-      text-decoration: none;
-      font-size: 0.62rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      transition: color 0.25s;
-    }
-
-    .footer-links a:hover { color: var(--gold); }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes fadeSlideRight {
-      from { opacity: 0; transform: translateX(-12px); }
-      to   { opacity: 1; transform: translateX(0); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── MOBILE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1.2rem 1.5rem; }
-      .nav-links { display: none; }
-      section { padding: 5rem 1.5rem; }
-      #hero { padding: 8rem 1.5rem 5rem; }
-      .about-inner,
-      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .services-grid { grid-template-columns: 1fr; }
-      .clients-grid { grid-template-columns: 1fr 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
-      .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    }
+```
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 4rem;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: padding 0.3s;
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold) !important;
+  border: 1px solid var(--border);
+  padding: 0.55rem 1.3rem;
+  transition: background 0.25s, color 0.25s !important;
+}
+
+.nav-cta:hover {
+  background: var(--gold-dim);
+  color: var(--gold-light) !important;
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10rem 4rem 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(30,61,42,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 10% 80%, rgba(30,61,42,0.10) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeSlideRight 0.8s 0.2s forwards;
+}
+
+.hero-eyebrow {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s 0.4s forwards;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  max-width: 760px;
+  opacity: 0;
+  animation: fadeSlideUp 0.9s 0.55s forwards;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  margin-top: 2rem;
+  max-width: 480px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  opacity: 0;
+  animation: fadeSlideUp 0.9s 0.75s forwards;
+}
+
+.hero-actions {
+  margin-top: 3rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeSlideUp 0.9s 0.95s forwards;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 1rem 2.4rem;
+  background: var(--gold);
+  color: #0a0a0a;
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-block;
+  padding: 1rem 2rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: fadeIn 1s 1.5s forwards;
+}
+
+.hero-scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--text-muted);
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 7rem 4rem;
+}
+
+.section-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  display: inline-block;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+h2 em { font-style: italic; color: var(--gold); }
+
+/* ── ABOUT ── */
+#about {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.about-text p:first-of-type {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.stat-box {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* ── SERVICES ── */
+#services { background: var(--bg); }
+
+.services-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.service-card {
+  background: var(--bg);
+  padding: 2.8rem 2.2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.service-card:hover { background: var(--bg-3); }
+.service-card:hover::before { transform: scaleX(1); }
+
+.service-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+
+.service-card:hover .service-num { color: var(--gold-dim); }
+
+.service-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.service-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ── WHO WE WORK WITH ── */
+#clients {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.clients-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 3.5rem;
+}
+
+.client-type {
+  background: var(--bg-2);
+  padding: 3rem 2rem;
+  text-align: center;
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.client-type:hover { background: var(--bg-3); }
+
+.client-icon {
+  font-size: 2rem;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.client-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+}
+
+.client-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── MISSION ── */
+#mission {
+  background: var(--bg);
+  text-align: center;
+  padding: 9rem 4rem;
+}
+
+.mission-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.mission-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.4;
+  margin: 2rem 0;
+}
+
+.mission-quote span { color: var(--gold); }
+
+.divider {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  margin: 0 auto 2rem;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+}
+
+.contact-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.contact-info h2 { margin-bottom: 1rem; }
+
+.contact-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+.contact-detail {
+  margin-bottom: 1.5rem;
+}
+
+.contact-detail-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.contact-detail-value {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.85rem 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.25s;
+  resize: none;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+
+.form-group select option { background: var(--bg-3); }
+
+.form-submit {
+  margin-top: 0.5rem;
+  padding: 1rem 2.4rem;
+  background: var(--gold);
+  color: #0a0a0a;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+  align-self: flex-start;
+}
+
+.form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.footer-copy {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.25s;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideRight {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 5rem 1.5rem; }
+  #hero { padding: 8rem 1.5rem 5rem; }
+  .about-inner,
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .clients-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .services-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+```
+
   </style>
 </head>
 <body>
 
   <!-- NAV -->
+
   <nav>
     <a href="#hero" class="nav-logo">JRC Management Group</a>
     <ul class="nav-links">
@@ -677,12 +682,13 @@
   </nav>
 
   <!-- HERO -->
+
   <section id="hero">
     <div class="hero-bg"></div>
     <div class="hero-line"></div>
     <p class="hero-eyebrow">Talent &amp; Project Management</p>
     <h1>We Build<br /><em>Careers</em><br />That Last.</h1>
-    <p class="hero-sub">JRC Management Group represents, develops, and elevates artists, creators, and professionals — with strategy, precision, and purpose.</p>
+    <p class="hero-sub">JRC Management Group represents, develops, and elevates artists, creators, and professionals with strategy, precision, and purpose.</p>
     <div class="hero-actions">
       <a href="#contact" class="btn-primary">Start a Conversation</a>
       <a href="#services" class="btn-ghost">What We Do</a>
@@ -694,13 +700,14 @@
   </section>
 
   <!-- ABOUT -->
+
   <section id="about">
     <div class="about-inner">
       <div class="about-text reveal">
         <div class="section-label">About JRC</div>
         <h2>More Than<br />Management. <em>Partnership.</em></h2>
         <p>JRC Management Group is a modern talent and project management company built to represent, develop, and elevate artists, creators, and professionals across multiple industries.</p>
-        <p>We combine industry insight with a personalized approach — ensuring every client receives tailored support aligned with their vision. From contract negotiation and booking coordination to branding and marketing strategy, we operate as a trusted extension of your team.</p>
+        <p>We combine industry insight with a personalized approach, ensuring every client receives tailored support aligned with their vision. From contract negotiation and booking coordination to branding and marketing strategy, we operate as a trusted extension of your team.</p>
         <p>Whether you're breaking into the industry or refining an established brand, we provide the structure, strategy, and connections to move forward with clarity.</p>
       </div>
       <div class="about-stats reveal">
@@ -725,6 +732,7 @@
   </section>
 
   <!-- SERVICES -->
+
   <section id="services">
     <div class="services-inner">
       <div class="services-header reveal">
@@ -743,7 +751,7 @@
         <div class="service-card">
           <div class="service-num">02</div>
           <div class="service-title">Brand Development</div>
-          <p class="service-desc">We craft compelling brand identities — positioning, visual direction, narrative — so your presence is unforgettable across every platform.</p>
+          <p class="service-desc">We craft compelling brand identities covering positioning, visual direction and narrative so your presence is unforgettable across every platform.</p>
         </div>
         <div class="service-card">
           <div class="service-num">03</div>
@@ -770,6 +778,7 @@
   </section>
 
   <!-- WHO WE WORK WITH -->
+
   <section id="clients">
     <div class="clients-inner">
       <div class="reveal">
@@ -802,6 +811,7 @@
   </section>
 
   <!-- MISSION -->
+
   <section id="mission">
     <div class="mission-inner">
       <div class="divider"></div>
@@ -814,12 +824,13 @@
   </section>
 
   <!-- CONTACT -->
+
   <section id="contact">
     <div class="contact-inner">
       <div class="contact-info reveal">
         <div class="section-label">Get In Touch</div>
         <h2>Ready to <em>Elevate</em>?</h2>
-        <p>We're selective about who we take on — because when we commit, we're all in. Tell us about yourself and what you're looking to achieve.</p>
+        <p>We are selective about who we take on. When we commit, we are all in. Tell us about yourself and what you are looking to achieve.</p>
         <div class="contact-detail">
           <div class="contact-detail-label">Email</div>
           <div class="contact-detail-value">JRCMANAGEMENTGROUP@GMAIL.COM</div>
@@ -834,24 +845,26 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="contact-form">
+        <form class="contact-form" name="inquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/thank-you">
+          <input type="hidden" name="form-name" value="inquiry" />
+          <p style="display:none;"><input name="bot-field" /></p>
           <div class="form-row">
             <div class="form-group">
               <label>First Name</label>
-              <input type="text" placeholder="John" />
+              <input type="text" name="first-name" placeholder="John" required />
             </div>
             <div class="form-group">
               <label>Last Name</label>
-              <input type="text" placeholder="Smith" />
+              <input type="text" name="last-name" placeholder="Smith" required />
             </div>
           </div>
           <div class="form-group">
             <label>Email Address</label>
-            <input type="email" placeholder="you@email.com" />
+            <input type="email" name="email" placeholder="you@email.com" required />
           </div>
           <div class="form-group">
             <label>I am a...</label>
-            <select>
+            <select name="category" required>
               <option value="" disabled selected>Select your category</option>
               <option>Musician / Artist</option>
               <option>Creative Professional</option>
@@ -862,15 +875,16 @@
           </div>
           <div class="form-group">
             <label>Tell Us About Yourself</label>
-            <textarea rows="5" placeholder="Share your background, goals, and what you're looking for in a management partner..."></textarea>
+            <textarea name="message" rows="5" placeholder="Share your background, goals, and what you're looking for in a management partner..." required></textarea>
           </div>
-          <button class="form-submit">Submit Inquiry</button>
-        </div>
+          <button type="submit" class="form-submit">Submit Inquiry</button>
+        </form>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
+
   <footer>
     <div class="footer-logo">JRC Management Group</div>
     <p class="footer-copy">© 2008–2025 JRC Management Group LLC. All rights reserved.</p>
